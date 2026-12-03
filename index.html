@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cazador de Espectros: Protocolo Ecto-0</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Mira central -->
+  <div id="crosshair" class="hidden">
+    <div class="ch-line ch-top"></div>
+    <div class="ch-line ch-bottom"></div>
+    <div class="ch-line ch-left"></div>
+    <div class="ch-line ch-right"></div>
+    <div class="ch-dot"></div>
+    <div id="crosshair-hint"></div>
+  </div>
+
+  <!-- HUD superior -->
+  <div id="hud" class="hidden">
+    <div class="hud-box">
+      <div><strong>MISIÓN:</strong> <span id="hud-level">1 / 3 — Ala Sur</span></div>
+      <div><strong>ZONA:</strong> <span id="hud-zone">Salón Principal</span></div>
+      <div><strong>CORDURA:</strong> <span id="hud-cordura">100</span>%</div>
+      <div><strong>ECTOPLASMA:</strong> <span id="hud-ammo">36</span></div>
+      <div><strong>ESPECTROS:</strong> <span id="hud-ghosts">0 / 5</span></div>
+      <div><strong>OBJETIVO:</strong> <span id="hud-obj">Busca la Llave del Portal</span></div>
+    </div>
+
+    <!-- Radar espectral -->
+    <div class="radar-panel">
+      <div class="radar-title">RADAR ESPECTRAL</div>
+      <canvas id="radar-canvas" width="150" height="150"></canvas>
+    </div>
+  </div>
+
+  <!-- Hotbar inferior (Armas + 1 Llave del Portal + Buffs) -->
+  <div id="hotbar-wrap" class="hidden">
+    <div id="hotbar">
+      <div id="slot-1" class="slot active">
+        <span class="slot-key">1</span>
+        <span class="slot-name">Pulso</span>
+        <span class="slot-sub">x1</span>
+      </div>
+      <div id="slot-2" class="slot">
+        <span class="slot-key">2</span>
+        <span class="slot-name">Dispersor</span>
+        <span class="slot-sub">x2</span>
+      </div>
+      <div class="slot-divider"></div>
+      <div id="slot-portal-key" class="slot item-slot">
+        <span class="slot-key">KEY</span>
+        <span class="slot-name">Llave Portal</span>
+        <span id="val-portal-key" class="slot-sub">Falta</span>
+      </div>
+      <div class="slot-divider"></div>
+      <div id="slot-shield" class="slot item-slot">
+        <span class="slot-key">SHD</span>
+        <span class="slot-name">Escudo</span>
+        <span id="val-shield" class="slot-sub">—</span>
+      </div>
+      <div id="slot-speed" class="slot item-slot">
+        <span class="slot-key">SPD</span>
+        <span class="slot-name">Impulso</span>
+        <span id="val-speed" class="slot-sub">—</span>
+      </div>
+    </div>
+    <div id="controls-bar">
+      WASD: Mover · Mouse: Mirar · Click/F: Disparar · E: Interactuar · 1/2: Arma · M: Niveles · P: Pausa · R: Reiniciar
+    </div>
+  </div>
+
+  <!-- Cinemática / Pantalla inicial -->
+  <div id="overlay-intro" class="overlay hidden">
+    <div class="card">
+      <h1>CAZADOR DE ESPECTROS</h1>
+      <h2>Campaña — 3 Misiones</h2>
+      <p id="intro-text">
+        Supera las 3 misiones de la mansión. En cada nivel activa el interruptor, toma la Llave del Portal,
+        abre la Cámara del Ritual y cruza el portal dimensional antes de perder tu cordura.
+      </p>
+      <div class="actions">
+        <button id="btn-start">INICIAR MISIÓN 1</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Transición entre niveles -->
+  <div id="overlay-level" class="overlay hidden">
+    <div class="card">
+      <h1 id="level-clear-title">MISIÓN 1 COMPLETADA</h1>
+      <h2 id="level-clear-sub">Preparando siguiente sector de la mansión...</h2>
+      <p id="level-clear-desc"></p>
+      <div class="actions">
+        <button id="btn-next-level">CONTINUAR AL SIGUIENTE NIVEL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pausa -->
+  <div id="overlay-pause" class="overlay hidden">
+    <div class="card">
+      <h2>PAUSA</h2>
+      <p>La contención está suspendida.</p>
+      <div class="actions">
+        <button id="btn-resume">CONTINUAR</button>
+        <button id="btn-restart-pause" class="secondary">REINICIAR NIVEL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fin de partida -->
+  <div id="overlay-end" class="overlay hidden">
+    <div class="card">
+      <h2 id="end-title">FIN DE PARTIDA</h2>
+      <p id="end-desc"></p>
+      <div class="actions">
+        <button id="btn-restart-end">VOLVER A NIVELES</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
