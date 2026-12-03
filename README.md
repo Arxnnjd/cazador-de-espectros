@@ -7,7 +7,7 @@ Juego de exploración y disparos en primera persona hecho con Three.js (r160) y 
 - **2 armas:** Pulso (1, un disparo directo) y Dispersor (2, ráfaga en abanico que gasta más munición).
 - **3 tipos de fantasma:** Errante, Acechador y Coloso, cada uno con distinta velocidad, aguante y daño.
 - **Recursos y HUD:** Provisiones de munición y de calma (recuperan vida y cordura), contador de ectoplasma, radar 2D en grilla y guardado de progreso.
-- **Modelos:** Usa modelos .glb en assets/models/ con respaldo procedural y síntesis de Web Audio si falta algún archivo.
+- **Modelos:** Usa modelos .glb en assets/models/ con respaldo procedural.
 
 ## Controles
 - Moverse: W A S D o flechas ↑ ↓
@@ -39,3 +39,7 @@ Opción 2: con Live Server en Visual Studio Code
 1. Abre la carpeta del proyecto en VS Code y ten instalada la extensión Live Server.
 
 2. Abre index.html y haz clic en Go Live en la barra inferior derecha.
+---------------------------------------------------------
+Opción 3: Jugar en línea (GitHub Pages)
+1. Entra directamente a https://arxnnjd.github.io/cazador-de-espectros/
+2. Espera a que cargue la escena y haz clic en la pantalla para activar el control del mouse.
